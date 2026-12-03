@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>10連ガチャ</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f2f2f2;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 40px 20px;
+            border-radius: 15px;
+        }
+
+        button {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>10連ガチャ</h1>
+        <p>何が出るかはお楽しみ！</p>
+
+        <form action="gacha.php" method="POST">
+            <button type="submit">10連ガチャを引く！</button>
+        </form>
+    </div>
+</body>
+</html>
+
