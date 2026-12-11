@@ -1,0 +1,62 @@
+[
+    {
+        "item_id": 1,
+        "weight": 500,
+        "item_name": "ファイアナイト",
+        "item_image": "fire_knight.png"
+    },
+    {
+        "item_id": 3,
+        "weight": 150,
+        "item_name": "ウッドアーチャー",
+        "item_image": "wood_archer.png"
+    },
+    {
+        "item_id": 1,
+        "weight": 500,
+        "item_name": "ファイアナイト",
+        "item_image": "fire_knight.png"
+    },
+    {
+        "item_id": 3,
+        "weight": 150,
+        "item_name": "ウッドアーチャー",
+        "item_image": "wood_archer.png"
+    },
+    {
+        "item_id": 1,
+        "weight": 500,
+        "item_name": "ファイアナイト",
+        "item_image": "fire_knight.png"
+    },
+    {
+        "item_id": 1,
+        "weight": 500,
+        "item_name": "ファイアナイト",
+        "item_image": "fire_knight.png"
+    },
+    {
+        "item_id": 1,
+        "weight": 500,
+        "item_name": "ファイアナイト",
+        "item_image": "fire_knight.png"
+    },
+    {
+        "item_id": 4,
+        "weight": 40,
+        "item_name": "ドラゴンナイト",
+        "item_image": "dragon_knight.png"
+    },
+    {
+        "item_id": 1,
+        "weight": 500,
+        "item_name": "ファイアナイト",
+        "item_image": "fire_knight.png"
+    },
+    {
+        "item_id": 2,
+        "weight": 300,
+        "item_name": "アイスウィザード",
+        "item_image": "ice_wizard.png"
+    }
+]

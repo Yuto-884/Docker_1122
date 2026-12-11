@@ -8,6 +8,43 @@ if (empty($results)) {
     exit('ガチャ結果がありません。先にガチャを引いてください。');
 }
 
+// JSON用のデータを作成
+$jsonResults = [];
+
+foreach ($results as $item) {
+    $jsonResults[] = [
+        'item_id' => (int)$item['id'],
+        'weight' => (int)$item['weight'],
+        'item_name' => $item['item_name'],
+        'item_image' => $item['image']
+    ];
+}
+
+// JSON形式に変換
+$json = json_encode(
+    $jsonResults,
+    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+);
+
+// JSONファイルを保存するディレクトリ
+$outputDir = __DIR__ . '/output_json';
+
+// ディレクトリがなければ作成
+if (!is_dir($outputDir)) {
+    mkdir($outputDir, 0775, true);
+}
+
+// ファイル名を作成
+$fileName = 'gacha_result_' . date('Ymd_His') . '.json';
+
+// 保存先
+$outputPath = $outputDir . '/' . $fileName;
+
+// JSONファイルを書き出す
+if (file_put_contents($outputPath, $json) === false) {
+    exit('JSONファイルの出力に失敗しました。');
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -44,20 +81,20 @@ if (empty($results)) {
             margin: 10px auto;
         }
 
-        .N {
-            color: gray;
-        }
+        .N { color: gray; }
+        .R { color: blue; }
+        .SR { color: purple; }
+        .SSR { color: orange; }
 
-        .R {
-            color: blue;
-        }
-
-        .SR {
-            color: purple;
-        }
-
-        .SSR {
-            color: orange;
+        pre {
+            background: #222;
+            color: #eee;
+            text-align: left;
+            padding: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+            border-radius: 8px;
+            overflow-x: auto;
         }
 
         a {
@@ -91,6 +128,17 @@ if (empty($results)) {
             </p>
         </div>
     <?php endforeach; ?>
+
+    <h2>JSONファイル出力結果</h2>
+
+    <p>
+        JSON結果をファイルに保存しました：
+        <?= htmlspecialchars($outputPath, ENT_QUOTES, 'UTF-8') ?>
+    </p>
+
+    <h2>JSONファイル表示</h2>
+
+    <pre><?= htmlspecialchars($json, ENT_QUOTES, 'UTF-8') ?></pre>
 
     <a href="gacha_form.html">もう一度10連ガチャを引く</a>
 

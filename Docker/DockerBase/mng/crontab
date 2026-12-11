@@ -1,0 +1,1 @@
+* * * * * /usr/local/bin/transfer_json.sh >> /var/log/transfer_json.log 2>&1
